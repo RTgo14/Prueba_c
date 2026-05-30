@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Feliz Cumpleaños</title>
+
+<style>
+
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+}
+
+body{
+    height:100vh;
+    background:linear-gradient(135deg,#0f172a,#1e293b);
+    overflow:hidden;
+    font-family:Arial, Helvetica, sans-serif;
+
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.tarjeta{
+    background:rgba(255,255,255,0.1);
+    backdrop-filter:blur(10px);
+
+    padding:40px;
+    border-radius:20px;
+
+    text-align:center;
+
+    color:white;
+
+    box-shadow:0 0 40px rgba(255,255,255,0.2);
+}
+
+h1{
+    font-size:3rem;
+    margin-bottom:20px;
+}
+
+p{
+    font-size:1.2rem;
+    margin-bottom:20px;
+}
+
+button{
+    padding:15px 30px;
+    border:none;
+    border-radius:10px;
+
+    font-size:1.2rem;
+
+    cursor:pointer;
+
+    background:#ff4d6d;
+    color:white;
+
+    transition:0.3s;
+}
+
+button:hover{
+    transform:scale(1.1);
+}
+
+#foto{
+    width:250px;
+    border-radius:20px;
+
+    display:none;
+
+    position:fixed;
+
+    left:50%;
+    top:50%;
+
+    transform:translate(-50%, -50%);
+
+    animation:aparecer 1s ease;
+
+    transition: all 0.8s ease;
+
+    z-index:1000;
+}
+
+#mensaje{
+    margin-top:20px;
+    font-size:1.5rem;
+    display:none;
+}
+
+@keyframes aparecer{
+    from{
+        opacity:0;
+        transform:scale(0.5);
+    }
+
+    to{
+        opacity:1;
+        transform:scale(1);
+    }
+}
+
+.confeti{
+    position:absolute;
+    width:10px;
+    height:10px;
+    animation:caer 4s linear infinite;
+}
+
+@keyframes caer{
+    from{
+        transform:translateY(-100px);
+    }
+
+    to{
+        transform:translateY(120vh);
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="tarjeta">
+
+    <h1>🎉 Feliz Cumpleaños 🎂</h1>
+
+    <p>
+        Hoy es un día especial.
+    </p>
+
+    <button onclick="abrirRegalo()">
+        🎁 Abrir Regalo
+    </button>
+
+    <h2 id="mensaje">
+        Gracias por tu amistad.
+        Que tengas un año increíble.
+    </h2>
+
+    <img
+        id="foto"
+        src="{{ url_for('static', filename='amigo.jpeg') }}"
+        alt="Foto amigo">
+
+</div>
+
+<script>
+
+function abrirRegalo(){
+
+    const foto = document.getElementById("foto");
+
+    foto.style.display = "block";
+
+    document.getElementById("mensaje").style.display = "block";
+
+    crearConfeti();
+
+    moverFotoAleatoria();
+
+    setInterval(moverFotoAleatoria, 1000);
+}
+
+function moverFotoAleatoria(){
+
+    const foto = document.getElementById("foto");
+
+    const anchoMax =
+        window.innerWidth - foto.offsetWidth;
+
+    const altoMax =
+        window.innerHeight - foto.offsetHeight;
+
+    const x = Math.random() * anchoMax;
+    const y = Math.random() * altoMax;
+
+    foto.style.left = x + "px";
+    foto.style.top = y + "px";
+}
+
+function crearConfeti(){
+
+    for(let i=0;i<150;i++){
+
+        const confeti=document.createElement("div");
+
+        confeti.classList.add("confeti");
+
+        confeti.style.left=Math.random()*100+"vw";
+
+        confeti.style.top="-50px";
+
+        confeti.style.background=
+            `hsl(${Math.random()*360},100%,50%)`;
+
+        confeti.style.animationDuration=
+            (Math.random()*3+2)+"s";
+
+        document.body.appendChild(confeti);
+    }
+}
+
+</script>
+
+</body>
+</html>
